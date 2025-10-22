@@ -1,0 +1,80 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  
+  <PropertyGroup>
+    <UseRidGraph>true</UseRidGraph>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsvHelper" Version="30.0.1" />
+    <PackageReference Include="EPPlus" Version="7.4.2" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="9.0.10" />
+    <PackageReference Include="Minio" Version="6.0.1" />
+    <PackageReference Include="RazorEngine.NetCore" Version="3.1.0" />
+    <PackageReference Include="StackExchange.Redis" Version="2.9.32" />
+    <PackageReference Include="Stripe.net" Version="48.3.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.3" />
+    <PackageReference Include="System.Runtime.Caching" Version="9.0.10" />
+    <PackageReference Include="Xabe.FFmpeg" Version="5.2.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Services\Lending.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Helpers\" />
+    <Folder Include="Models\" />
+    <Content Include="Templates\WalletLowBudgetTemplate.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="AIModels/Scoring/lending_model_scoring_prod_v2.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+<ItemGroup>
+  <Reference Include="Catalog.Core">
+    <HintPath>..\dll\Catalog.Core.dll</HintPath>
+  </Reference>
+  <Reference Include="MontyMobile.Media">
+    <HintPath>..\dll\MontyMobile.Media.dll</HintPath>
+  </Reference>
+  <Reference Include="MontyMobile.Provider.Localization">
+    <HintPath>..\dll\MontyMobile.Provider.Localization.dll</HintPath>
+  </Reference>
+  <Reference Include="MontyMobile.SI.Data">
+    <HintPath>..\dll\MontyMobile.SI.Data.dll</HintPath>
+  </Reference>
+  <Reference Include="MontyMobile.Provider.Cache">
+    <HintPath>..\dll\MontyMobile.Provider.Cache.dll</HintPath>
+  </Reference>
+  <Reference Include="MontyMobile.SI.Base">
+    <HintPath>..\dll\MontyMobile.SI.Base.dll</HintPath>
+  </Reference>
+  <Reference Include="MontyMobile.SI.Enums">
+    <HintPath>..\dll\MontyMobile.SI.Enums.dll</HintPath>
+  </Reference>
+  <Reference Include="Monty.Localization">
+    <HintPath>..\dll\Monty.Localization.dll</HintPath>
+  </Reference>
+  <Reference Include="MontyMobile.Extensions">
+    <HintPath>..\dll\MontyMobile.Extensions.dll</HintPath>
+  </Reference>
+  <Reference Include="Billing.Core">
+    <HintPath>..\dll\Billing.Core.dll</HintPath>
+  </Reference>
+  <Reference Include="Transaction.Core">
+    <HintPath>..\dll\Transaction.Core.dll</HintPath>
+  </Reference>
+</ItemGroup>
+</Project>

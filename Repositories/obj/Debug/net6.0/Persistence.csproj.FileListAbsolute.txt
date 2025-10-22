@@ -1,0 +1,16 @@
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\bin\Debug\net6.0\Persistence.deps.json
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\bin\Debug\net6.0\Persistence.dll
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\bin\Debug\net6.0\Persistence.pdb
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\bin\Debug\net6.0\Domain.dll
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\bin\Debug\net6.0\Domain.pdb
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\obj\Debug\net6.0\Persistence.csproj.AssemblyReference.cache
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\obj\Debug\net6.0\Persistence.GeneratedMSBuildEditorConfig.editorconfig
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\obj\Debug\net6.0\Persistence.AssemblyInfoInputs.cache
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\obj\Debug\net6.0\Persistence.AssemblyInfo.cs
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\obj\Debug\net6.0\Persistence.csproj.CoreCompileInputs.cache
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\obj\Debug\net6.0\Persistence.sourcelink.json
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\obj\Debug\net6.0\Persiste.61C28332.Up2Date
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\obj\Debug\net6.0\Persistence.dll
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\obj\Debug\net6.0\refint\Persistence.dll
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\obj\Debug\net6.0\Persistence.pdb
+C:\Workspace\gitlab-ewallet\lending-core\Repositories\obj\Debug\net6.0\ref\Persistence.dll

@@ -1,0 +1,17 @@
+
+stages:
+  - deploy
+include:
+  # DEPLOY TO CLUSTER
+  - project: 'monty-mobile1/devops/templates/ci-cd/jobs/deployers'
+    ref: '$TEMPLATE_VERSION'
+    file: '/kustomize-cd.yml'
+cd_env:
+  extends: .kustomize-cd
+  variables:
+    VERSION_FORMATTED: "$VERSION_INCREMENTED"
+    ENVIRONMENT: $ENV
+    FOLDER_NAME: $DIRECTORY_STRUCTURE_NAME
+  only:
+    - tags
+    - main

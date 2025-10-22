@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Receipt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f8f8;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .receipt-container {
+            width: 500px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+            .header img {
+                width: 100px;
+            }
+
+            .header h2 {
+                margin: 5px 0;
+                color: #333;
+            }
+
+        .company-info {
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+            .receipt-table th,
+            .receipt-table td {
+                padding: 8px;
+                border: 1px solid #ddd;
+                text-align: left;
+            }
+
+            .receipt-table th {
+                background-color: #f5f5f5;
+            }
+
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #777;
+        }
+
+            .footer p {
+                margin: 5px 0;
+            }
+    </style>
+</head>
+<body>
+    <div class="receipt-container">
+        <div class="header">
+            <img src="https://montymobile.com/wp-content/uploads/2023/07/mm-logo-1.svg" alt="Company Logo" />
+            <h2>Wallet Depletion Notification</h2>
+        </div>
+
+        <!--<div class="company-info">
+            <p><strong>Address:</strong> 123 Business Street, City, Country</p>
+            <p><strong>Contact:</strong> +123 456 7890 | support@company.com</p>
+        </div>-->
+
+        <table class="receipt-table">
+            <tr>
+                <th>Used Balance</th>
+                <td>{{CurrentBalance}}</td>
+            </tr>
+            <tr>
+                <th>Reference Balance</th>
+                <td>{{ReferenceBalance}}</td>
+            </tr>
+            <tr>
+                <th>Percentage Remaining</th>
+                <td>{{PercentageRemaining}}</td>
+            </tr>
+        </table>
+
+        <div class="footer">
+            <p><strong>Please top up your account to avoid service interruptions.</strong></p>
+            <p>This is an automatically generated notification.</p>
+        </div>
+    </div>
+</body>
+</html>

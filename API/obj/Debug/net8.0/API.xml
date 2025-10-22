@@ -1,0 +1,275 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>API</name>
+    </assembly>
+    <members>
+        <member name="T:API.Areas.Admin.DashboardController">
+            <summary>
+            Controller for handling loan-related admin API requests.
+            </summary>
+        </member>
+        <member name="M:API.Areas.Admin.DashboardController.#ctor(System.IServiceProvider,Lending.Core.Business.IServices.ILoanService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:API.Areas.Admin.DashboardController"/> class.
+            </summary>
+            <param name="serviceProvider">Service provider for resolving dependencies.</param>
+            <param name="loanService">Loan service used to process loan operations.</param> 
+        </member>
+        <member name="M:API.Areas.Admin.DashboardController.DailyLoanSummary(Lending.Core.Domain.Models.Request.Loan.LoanSummary.GetLoanDailySummaryRequest)">
+            <summary>
+            Loan daily summary.
+            </summary>
+            <param name="request"></param>
+            <returns>Returns daily summary for loans</returns>
+        </member>
+        <member name="M:API.Areas.Admin.DashboardController.LoanSummarySort(Lending.Core.Domain.Models.Request.Loan.LoanSummary.GetLoanDailySummarySortTagsRequest)">
+            <summary>
+            Loan daily summary.
+            </summary>
+            <param name="request"></param>
+            <returns>Returns daily summary for loans</returns>
+        </member>
+        <member name="M:API.Areas.Admin.DashboardController.LoanSummaryReport(Lending.Core.Domain.Models.Request.Loan.LoanSummary.GetLoanDailySummaryRequest)">
+            <summary>
+            Loan daily summary.
+            </summary>
+            <param name="request"></param>
+            <returns>Returns daily summary for loans</returns>
+        </member>
+        <member name="M:API.Areas.Admin.DashboardController.GetLoanSummaryReportPeriods">
+            <summary>
+            Loan daily summary.
+            </summary>
+            <param name="request"></param>
+            <returns>Returns daily summary for loans</returns>
+        </member>
+        <member name="T:API.Areas.Admin.LoanController">
+            <summary>
+            Controller for handling loan-related admin API requests.
+            </summary>
+        </member>
+        <member name="M:API.Areas.Admin.LoanController.#ctor(System.IServiceProvider,Lending.Core.Business.IServices.ILoanService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:API.Areas.Admin.LoanController"/> class.
+            </summary>
+            <param name="serviceProvider">Service provider for resolving dependencies.</param>
+            <param name="loanService">Loan service used to process loan operations.</param> 
+        </member>
+        <member name="M:API.Areas.Admin.LoanController.UpdateLoanConfiguration(System.String,Lending.Core.Domain.Models.Request.Loan.UpdateLoanConfigurationRequest)">
+            <summary>
+            Update Loan Configuration.
+            </summary>
+            <param name="request">The request payload containing loan configurations.</param>
+            <returns>Returns the result of updating loan configuration.</returns>
+        </member>
+        <member name="M:API.Areas.Admin.LoanController.GetLoanConfiguration(System.String,Lending.Core.Domain.Models.Request.Loan.GetLoanConfigurationRequest)">
+            <summary>
+            Get Loan Configuration.
+            </summary>
+            <param name="request">The request payload.</param>
+            <returns>Returns loan configurations.</returns>
+        </member>
+        <member name="M:API.Areas.Admin.LoanController.GetSegments(System.String,Lending.Core.Domain.Models.Request.Loan.GetSegmentsRequest)">
+            <summary>
+            Creates a new loan request.
+            </summary>
+            <param name="request">The request payload.</param>
+            <returns>Returns list of segments.</returns>
+        </member>
+        <member name="M:API.Areas.Admin.LoanController.UpdateSegments(System.String,Lending.Core.Domain.Models.Request.Loan.UpdateSegmentRequest)">
+            <summary>
+            Update Segment.
+            </summary>
+            <param name="request">The request payload.</param>
+            <returns>Returns the result of updating segment.</returns>
+        </member>
+        <member name="M:API.Areas.Admin.LoanController.GetLoans(Lending.Core.Domain.Models.Request.Loan.GetLoanRequest)">
+            <summary>
+            Get Loans.
+            </summary>
+            <param name="request">The request payload containing loan criterias.</param>
+            <returns>Returns the list of loans.</returns>
+        </member>
+        <member name="M:API.Areas.Admin.LoanController.UpdateLoanInterestRate(Lending.Core.Domain.Models.Request.Loan.UpdateLoanInterestRateRequest)">
+            <summary>
+            Update Loan Interest Rate.
+            </summary>
+            <param name="request">The request payload containing interest rate.</param>
+            <returns>Returns the result of updating loan.</returns>
+        </member>
+        <member name="M:API.Areas.Admin.LoanController.GetDefaultLoan(Lending.Core.Domain.Models.Request.Loan.GetDefaultLoanRequest)">
+            <summary>
+            Get Default Loan
+            </summary>
+            <param name="request">The request payload.</param>
+            <returns>Returns the default loan.</returns>
+        </member>
+        <member name="M:API.Areas.Admin.LoanController.TransferTenantAccounts(Lending.Core.Domain.Models.Request.Loan.TransferTenantAccountsRequest)">
+            <summary>
+            Transfers funds between two tenant accounts within the system.
+            </summary>
+            <param name="request">The transfer request containing source and destination tenant account details, and the amount.</param>
+            <returns>Returns the status of the transfer operation.</returns>
+        </member>
+        <member name="M:API.Areas.Admin.LoanController.DailyLoanSummary(Lending.Core.Domain.Models.Request.Loan.LoanSummary.GetLoanDailySummaryRequest)">
+            <summary>
+            Loan daily summary.
+            </summary>
+            <param name="request"></param>
+            <returns>Returns daily summary for loans</returns>
+        </member>
+        <member name="M:API.Areas.Admin.LoanController.LoanSummarySort(Lending.Core.Domain.Models.Request.Loan.LoanSummary.GetLoanDailySummarySortTagsRequest)">
+            <summary>
+            Loan daily summary.
+            </summary>
+            <param name="request"></param>
+            <returns>Returns daily summary for loans</returns>
+        </member>
+        <member name="T:API.Areas.External.LoanController">
+            <summary>
+            Controller for handling loan-related external API requests.
+            </summary>
+        </member>
+        <member name="M:API.Areas.External.LoanController.#ctor(System.IServiceProvider,Lending.Core.Business.IServices.ILoanService,System.Threading.Channels.Channel{Lending.Core.Domain.Models.Request.QueuedLoanRequest})">
+            <summary>
+            Initializes a new instance of the <see cref="T:API.Areas.External.LoanController"/> class.
+            </summary>
+            <param name="serviceProvider">Service provider for resolving dependencies.</param>
+            <param name="loanService">Loan service used to process loan operations.</param>
+            <param name="loanRequestChannel">Channel used to queue loan requests for background processing.</param>
+        </member>
+        <member name="M:API.Areas.External.LoanController.CreateLoan(Lending.Core.Domain.Models.Request.Loan.CreateLoanRequest)">
+            <summary>
+            Creates a new loan request.
+            </summary>
+            <param name="request">The request payload containing loan details.</param>
+            <returns>Returns the result of loan creation.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.UpdateLoan(Lending.Core.Domain.Models.Request.Loan.UpdateLoanRequest)">
+            <summary>
+            Updates an existing loan.
+            </summary>
+            <param name="request">The request payload with updated loan details.</param>
+            <returns>Returns the result of the loan update.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.CheckEligibility(System.String,Lending.Core.Domain.Models.Request.Loan.CheckEligibilityRequest)">
+            <summary>
+            Checks eligibility for a loan based on the provided tag.
+            </summary>
+            <param name="loanTag">The identifier for the loan product.</param>
+            <param name="request">The request payload containing client information.</param>
+            <returns>Returns eligibility result.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.ApplyForLoan(System.String,Lending.Core.Domain.Models.Request.Loan.ApplyForLoanRequest)">
+            <summary>
+            Applies for a loan based on the specified loan tag.
+            </summary>
+            <param name="loanTag">The identifier for the loan product.</param>
+            <param name="request">The application request payload.</param>
+            <returns>Returns the result of the loan application.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.RepayPrincipal(System.String,Lending.Core.Domain.Models.Request.Loan.RepayPrincipalRequest)">
+            <summary>
+            Repays the principal amount of a loan.
+            </summary>
+            <param name="loanTag">The identifier for the loan product.</param>
+            <param name="request">The principal repayment request.</param>
+            <returns>Returns the result of the repayment operation.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.ChargePenalty(System.String,Lending.Core.Domain.Models.Request.Loan.ChargePenaltyRequest)">
+            <summary>
+            Charges a penalty on a loan.
+            </summary>
+            <param name="loanTag">The identifier for the loan product.</param>
+            <param name="request">The penalty charge request payload.</param>
+            <returns>Returns the result of charging the penalty.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.InitiateLitigation(Lending.Core.Domain.Models.Request.Loan.UpdateLitigationRequest)">
+            <summary>
+            Initiates litigation for a loan.
+            </summary>
+            <param name="request">The litigation initiation request payload.</param>
+            <returns>Returns the result of the litigation initiation.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.CloseLoan(Lending.Core.Domain.Models.Request.Loan.CloseLoanRequest)">
+            <summary>
+            Closes a loan.
+            </summary>
+            <param name="request">The loan close request payload.</param>
+            <returns>Returns the result of the close operation.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.GetLoanRequests(System.String,Lending.Core.Domain.Models.Request.Loan.GetLoanRequestsRequest)">
+            <summary>
+            Retrieves loan requests for the given loan tag.
+            </summary>
+            <param name="loanTag">The loan tag to filter requests.</param>
+            <param name="request">The filtering request payload.</param>
+            <returns>Returns a list of loan requests.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.GetLoanRequestsCountByStatus(System.String,Lending.Core.Domain.Models.Request.Loan.GetLoanRequestsCountByStatusRequest)">
+            <summary>
+            Retrieves the count of loan requests by status for the specified loan tag.
+            </summary>
+            <param name="loanTag">The identifier for the loan product.</param>
+            <param name="request">The request containing filter criteria.</param>
+            <returns>Returns the count of loan requests grouped by status.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.GetTenantMonitoringByAccountType(System.String,Lending.Core.Domain.Models.Request.Loan.GetTenantMonitoringByAccountTypeRequest)">
+            <summary>
+            Retrieves tenant monitoring information grouped by account type.
+            </summary>
+            <param name="loanTag">The identifier for the loan product.</param>
+            <param name="request">The request payload containing filter options.</param>
+            <returns>Returns monitoring data grouped by account type.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.GetLedgerTenantAccountsProfitCollected(System.String,Lending.Core.Domain.Models.Request.Loan.GetLedgerTenantAccountsProfitCollectedRequest)">
+            <summary>
+            Retrieves the collected profit for tenant accounts from the ledger.
+            </summary>
+            <param name="loanTag">The loan tag used to filter the records.</param>
+            <param name="request">The request payload with filtering options.</param>
+            <returns>Returns the profit collected per account.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.GetLedgerLoanAmountCollected(System.String,Lending.Core.Domain.Models.Request.Loan.GetLedgerLoanAmountCollectedRequest)">
+            <summary>
+            Retrieves the total collected loan amount from the ledger for the specified loan tag.
+            </summary>
+            <param name="loanTag">The loan tag to filter data.</param>
+            <param name="request">The request containing filter options.</param>
+            <returns>Returns the total collected loan amount.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.GetLoansTotalAmountPerClass(System.String,Lending.Core.Domain.Models.Request.Loan.GetLoansTotalAmountPerClassRequest)">
+            <summary>
+            Retrieves the total loan amount disbursed per class for a given loan tag.
+            </summary>
+            <param name="loanTag">The loan product tag.</param>
+            <param name="request">The request payload with filters for aggregation.</param>
+            <returns>Returns the total loan amount grouped by class.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.GetLoansRecoveryRatePerClass(System.String,Lending.Core.Domain.Models.Request.Loan.GetLoansRecoveryRatePerClassRequest)">
+            <summary>
+            Retrieves the loan recovery rate per class for a given loan tag.
+            </summary>
+            <param name="loanTag">The identifier for the loan product.</param>
+            <param name="request">The request containing filter criteria.</param>
+            <returns>Returns the recovery rate for each class.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.GetBadDebt(System.String,Lending.Core.Domain.Models.Request.Loan.GetBadDebtRequest)">
+            <summary>
+            Retrieves bad debt information for the specified loan tag.
+            </summary>
+            <param name="loanTag">The loan product tag.</param>
+            <param name="request">The request payload with filter parameters.</param>
+            <returns>Returns bad debt figures and breakdowns.</returns>
+        </member>
+        <member name="M:API.Areas.External.LoanController.GetLedgerStatusByAccountTypeTag(System.String,Lending.Core.Domain.Models.Request.Loan.GetLedgerStatusByAccountTypeTagRequest)">
+            <summary>
+            Retrieves ledger status information grouped by account type for the specified loan tag.
+            </summary>
+            <param name="loanTag">The identifier tag of the loan product.</param>
+            <param name="request">The request payload containing filter and query parameters.</param>
+            <returns>Returns an object containing the ledger status and breakdown by account type.</returns>
+        </member>
+    </members>
+</doc>

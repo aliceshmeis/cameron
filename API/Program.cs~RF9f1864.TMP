@@ -1,0 +1,79 @@
+using API;
+using API.BackgroundTasks;
+using AspNetCoreRateLimit;
+using Lending.Core.Domain.Models.Request;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Versioning;
+using Microsoft.Extensions.DependencyInjection;
+using OfficeOpenXml;
+using System.Threading.Channels;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// ✅ SET EPPLUS LICENSE CONTEXT (EPPlus 7)
+ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
+
+// ✅ Register all internal services
+builder.Services.RegisterAllServices(builder.Configuration, builder.Environment);
+
+// ✅ Proper MVC registration for .NET 9
+builder.Services.AddControllers()
+    .AddNewtonsoftJson(options =>
+    {
+        options.SerializerSettings.ReferenceLoopHandling =
+            Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+    })
+    .AddXmlDataContractSerializerFormatters();
+
+// ✅ Add API Versioning
+builder.Services.AddApiVersioning(options =>
+{
+    options.DefaultApiVersion = new ApiVersion(1, 0);
+    options.AssumeDefaultVersionWhenUnspecified = true;
+    options.ReportApiVersions = true;
+});
+
+builder.Services.AddVersionedApiExplorer(options =>
+{
+    options.GroupNameFormat = "'v'VVV";
+    options.SubstituteApiVersionInUrl = true;
+});
+
+// ✅ Add rate limiting
+builder.Services.AddOptions();
+builder.Services.AddMemoryCache();
+builder.Services.Configure<IpRateLimitOptions>(builder.Configuration.GetSection("IpRateLimiting"));
+builder.Services.AddInMemoryRateLimiting();
+builder.Services.AddSingleton<IRateLimitConfiguration, RateLimitConfiguration>();
+
+// ✅ Background processing setup
+builder.Services.AddSingleton(sp =>
+{
+    var options = new BoundedChannelOptions(capacity: 1000)
+    {
+        FullMode = BoundedChannelFullMode.Wait
+    };
+    return Channel.CreateBounded<QueuedLoanRequest>(options);
+});
+
+builder.Services.AddHostedService<LoanRequestProcessor>();
+
+// ✅ Add Swagger/OpenAPI
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+// ✅ Enable Swagger UI
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "LendingCore API v1");
+    options.RoutePrefix = string.Empty; // Swagger available at root: https://localhost:7141/
+});
+
+// ✅ Middleware pipeline
+app.UseIpRateLimiting();
+app.ConfigurePipeline();
+
+await app.RunAsync();
